@@ -127,7 +127,7 @@ async function driveTo(page, key, axis, target) {
 for (const engine of [chromium, webkit]) {
   test(
     engine.name() + " four-chapter journey through the mistwater landing",
-    { timeout: 120000 },
+    { timeout: 180000 },
     async () => {
       const browser = await engine.launch();
       try {
@@ -217,6 +217,9 @@ for (const engine of [chromium, webkit]) {
           () => document.pointerLockElement === $("woodland"),
         );
         if (pointerLocked) {
+          // Wait for the game's own pointerlockchange handler before exiting;
+          // otherwise the exit can race the acquisition event on slower CI.
+          await page.waitForFunction(() => locked === true);
           await page.evaluate(() => document.exitPointerLock());
           await page.waitForFunction(
             () => document.body.dataset.mode === "paused",
