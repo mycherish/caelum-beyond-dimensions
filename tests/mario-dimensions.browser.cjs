@@ -217,13 +217,16 @@ for (const engine of [chromium, webkit]) {
           () => document.pointerLockElement === $("woodland"),
         );
         if (pointerLocked) {
-          // Wait for the game's own pointerlockchange handler before exiting;
-          // otherwise the exit can race the acquisition event on slower CI.
-          await page.waitForFunction(() => locked === true);
+          // The page replaces requestAnimationFrame for deterministic frames, so
+          // use interval polling and only wait for the unlock itself. The Escape
+          // path below still guarantees a paused state if the handler is missed.
           await page.evaluate(() => document.exitPointerLock());
           await page.waitForFunction(
-            () => document.body.dataset.mode === "paused",
+            () => document.pointerLockElement === null,
+            null,
+            { polling: 100, timeout: 5000 },
           );
+          await page.waitForTimeout(100);
         }
         if ((await forest(page)).mode === "paused")
           await page.keyboard.press("Escape");
