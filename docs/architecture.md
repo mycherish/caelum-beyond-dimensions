@@ -10,8 +10,9 @@ The game is still the original single HTML file:
 - Inline CSS, inline bilingual JSON, two inline classic scripts.
 - No external runtime assets; `file://` play is supported.
 
-The current source is deliberately not modularised yet. Phase 1 only adds the
-repository, tests, build/verify harness and CI around it.
+The current source is deliberately not modularised yet. Phase 1 added the
+repository, tests and CI; Phase 2.1 adds a verified byte-identical production
+baseline at `dist/index.html`.
 
 ## Known boundaries in the baseline
 

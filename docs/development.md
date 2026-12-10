@@ -19,8 +19,8 @@ npx playwright install chromium webkit
 npm run test:unit      # migrated Node.js structure tests (7)
 npm run test:browser   # migrated Playwright tests (7, Chromium + WebKit)
 npm test               # both suites
-npm run build          # Phase 1: byte-identical baseline -> dist/index.html
-npm run verify         # offline/resource/size/feature-marker checks
+npm run build          # Phase 2.1: verified byte-identical baseline -> dist/index.html
+npm run verify         # hash/size, offline resources, and a file:// Chromium smoke run
 npm run check          # test + build + verify
 ```
 

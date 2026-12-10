@@ -2,8 +2,8 @@
 
 ## Current status
 
-**No automatic publishing yet.** Phase 1 adds CI only. Phase 4 will add a
-separate release workflow.
+**No automatic publishing yet.** Phase 1 added CI; Phase 2.1 adds the build and
+verification steps. Phase 4 will add a separate release workflow.
 
 ## Planned trigger
 

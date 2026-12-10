@@ -12,18 +12,19 @@
 
 ## 当前阶段
 
-**Phase 1 — 仓库建立与基线迁移。**
+**Phase 2.1 — 原样构建基线。**
 
-原始游戏仍然是唯一可运行源码，但已从个人网站仓库逐字节迁入
+原始游戏仍然是唯一可运行源码，已从个人网站仓库逐字节迁入
 [`legacy/index.html`](legacy/index.html)，SHA-256 与线上版本完全一致。
-本阶段只建立仓库、测试、构建/验证骨架和 CI，**不做模块化重构，不改游戏行为**。
+本阶段建立可复现的 `dist/index.html` 生产基线：构建会校验源文件哈希、大小和 HTML 完整性，
+验证脚本还会用 Chromium 以 `file://` 启动一次，确认离线可运行。**不做模块化重构，不改游戏行为**。
 
 | 项目 | 状态 |
 | --- | --- |
 | 原始 HTML | `legacy/index.html`，157,045 B，SHA-256 `83f30e67…4794e7` |
 | 自动化测试 | 14 项迁移完成，全部通过 |
 | CI | GitHub Actions，测试 + 构建 + 验证，不发布 |
-| 生产构建 | `dist/index.html`，Phase 1 为逐字节基线 |
+| 生产构建 | `dist/index.html`，Phase 2.1 为逐字节基线 + 构建/验证 |
 | 发布 | 尚未启用；Phase 4 接入 GitHub Release published |
 
 原始文件来源与备份信息见 [`legacy/MANIFEST.md`](legacy/MANIFEST.md)。
@@ -59,8 +60,8 @@ npm run verify
 | `npm run test:unit` | 7 项结构 / 引擎逻辑测试 |
 | `npm run test:browser` | 7 项 Playwright 测试（Chromium + WebKit） |
 | `npm test` | 全部 14 项 |
-| `npm run build` | 生成 `dist/index.html`（Phase 1：逐字节复制基线） |
-| `npm run verify` | 检查离线资源、体积、章节/存档标记与基线哈希 |
+| `npm run build` | 生成 `dist/index.html`，校验哈希、大小与 HTML 完整性 |
+| `npm run verify` | 对比 legacy 哈希/大小、检查离线资源，并做 `file://` 启动冒烟 |
 | `npm run check` | 测试 + 构建 + 验证 |
 
 浏览器测试默认使用本地 `playwright`；也支持 `PLAYWRIGHT_MODULE` 指向其他安装。
@@ -73,8 +74,8 @@ npm run verify
 ├─ tests/                  # 迁移后的 Node.js Test 与 Playwright 用例
 │  └─ fixtures/i18n/       # 迁移时冻结的站点双语词典
 ├─ scripts/
-│  ├─ build.mjs            # 基线构建；Phase 3 换成 esbuild 模块打包
-│  └─ verify-dist.mjs      # 单文件 / 离线 / 体积 / 功能标记校验
+│  ├─ build.mjs            # 基线构建：复制 + 哈希/大小/完整性校验
+│  └─ verify-build.mjs     # 独立运行、离线资源、哈希与冒烟验证
 ├─ docs/
 │  ├─ architecture.md
 │  ├─ development.md
@@ -85,7 +86,7 @@ npm run verify
 └─ LICENSE
 ```
 
-Phase 2 起在 `src/` 下按 `core / engines / chapters / systems / ui / styles / copy`
+Phase 2.2 起在 `src/` 下按 `core / engines / chapters / systems / ui / styles / copy`
 渐进拆分。目标结构见 [`docs/architecture.md`](docs/architecture.md)。
 
 ## 构建与发布
