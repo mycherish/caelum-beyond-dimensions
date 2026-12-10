@@ -1,0 +1,362 @@
+[cpSkip]
+other = "Skip to content"
+
+[cpNav]
+other = "Page navigation"
+
+[cpProducts]
+other = "Products"
+
+[cpFeatures]
+other = "Features"
+
+[cpInstall]
+other = "Install"
+
+[cpStart]
+other = "Get started"
+
+[cpSource]
+other = "View source"
+
+[cpScreenshot]
+other = "Actual product interface"
+
+[cpFeatureEyebrow]
+other = "MADE FOR YOUR WORKFLOW"
+
+[cpFeatureHeading]
+other = "Product features"
+
+[cpGetStarted]
+other = "GET STARTED"
+
+[cpInstallHeading]
+other = "Installation and usage"
+
+[cpFaqEyebrow]
+other = "BEFORE YOU START"
+
+[cpFaq]
+other = "A few things to know"
+
+[cpSteps]
+other = "Installation steps"
+
+[cpFeedback]
+other = "Report an issue"
+
+[cpBack]
+other = "← Back to Caelum’s blog"
+
+[cpVersion]
+other = "Version"
+
+[cpLearn]
+other = "Explore product"
+
+[cpEmpty]
+other = "Products are being prepared."
+
+[cpTheme]
+other = "Toggle light and dark mode"
+
+[siteTheme]
+other = "Appearance"
+
+[siteLight]
+other = "Light"
+
+[siteDark]
+other = "Dark"
+
+[siteAuto]
+other = "System"
+
+[siteLanguage]
+other = "Language"
+
+[siteLanguageShort]
+other = "EN"
+
+[siteLatest]
+other = "Latest writing"
+
+[cpCopyCode]
+other = "Copy code"
+
+[cpCopy]
+other = "Copy"
+
+[cpCopied]
+other = "Copied"
+
+[cpCopiedCode]
+other = "Copied to clipboard"
+
+[cpCopyFallback]
+other = "Select all and copy"
+
+[cpDirectoryEyebrow]
+other = "Products & open source"
+
+[gameDimensionsTagline]
+other = "Through the meadow, into the woods."
+
+[gameDimensionsMeadow]
+other = "Meadow · The Grasslands"
+
+[gameDimensionsWoodland]
+other = "Woodland · The Forest"
+
+[gameDimensionsProgress]
+other = "Journey {progress}%"
+
+[gameDimensionsIntroTitle]
+other = "Beyond the meadow"
+
+[gameDimensionsIntroText]
+other = "Cross the hills, gather coins and step through the old stone arch."
+
+[gameDimensionsStart]
+other = "Begin journey →"
+
+[gameDimensionsPause]
+other = "Pause"
+
+[gameDimensionsResume]
+other = "Resume"
+
+[gameDimensionsPauseTitle]
+other = "Take a breath"
+
+[gameDimensionsPauseText]
+other = "Your journey is paused."
+
+[gameDimensionsCheckpointTitle]
+other = "Back to the woodland"
+
+[gameDimensionsCheckpointText]
+other = "Continue from the far bank with your coins and rune progress."
+
+[gameDimensionsLostTitle]
+other = "Try again"
+
+[gameDimensionsForestLost]
+other = "Try again from the far bank. Your {count} coins and rune progress are saved."
+
+[gameDimensionsMeadowLost]
+other = "You found {count} coins on this run. Start again at the meadow trailhead."
+
+[gameDimensionsRetry]
+other = "Try again →"
+
+[gameDimensionsWonTitle]
+other = "Across both worlds"
+
+[gameDimensionsWonText]
+other = "You reached the summit portal with {count} of {total} coins."
+
+[gameDimensionsReplay]
+other = "Play again →"
+
+[gameDimensionsUnavailableTitle]
+other = "The gate is closed"
+
+[gameDimensionsUnavailableText]
+other = "Woodland needs WebGL. Enable hardware acceleration or try another browser."
+
+[gameDimensionsContextLost]
+other = "The graphics connection was interrupted. Try again to reopen Woodland."
+
+[gameDimensionsLookHint]
+other = "Click the scene for mouse look, or drag to look around."
+
+[gameDimensionsForestKeys]
+other = "WASD Move · Mouse Look · Space Jump · Shift Sprint · Esc Pause"
+
+[gameDimensionsJoystick]
+other = "Move"
+
+[gameDimensionsJump]
+other = "Jump"
+
+[gameDimensionsSprint]
+other = "Sprint"
+
+[gameDimensionsRetryButton]
+other = "Restart chapter"
+
+[gameDimensionsForestCanvas]
+other = "First-person Woodland game"
+
+[gameDimensionsForestControls]
+other = "Woodland touch controls"
+
+[gameDimensionsIntroHint]
+other = "Enter to start · Space to jump"
+
+[gameDimensionsEntranceText]
+other = "Continue from the forest entrance with your coins."
+
+[gameDimensionsEntranceLost]
+other = "You found {count} coins. Try again from the forest entrance."
+
+[gameDimensionsCrossBridge]
+other = "Cross the wooden bridge."
+
+[gameDimensionsLightRuinsRune]
+other = "Jump up the two stone platforms to light the rune in the ruins left of the bridge."
+
+[gameDimensionsSummitLocked]
+other = "The gate is sealed. Light the rune in the ruins left of the bridge."
+
+[gameDimensionsEnterSummit]
+other = "Rune lit. Enter the gate at the summit."
+
+[gameDimensionsObjectiveComplete]
+other = "Summit gate reached."
+
+[gameDimensionsBridgeSaved]
+other = "Far-bank checkpoint saved."
+
+[gameDimensionsRetryCheckpoint]
+other = "Retry from checkpoint"
+
+[gameDimensionsRetryEntrance]
+other = "Retry from forest entrance"
+
+[gamesTitle]
+other = "Games"
+
+[gamesIntro]
+other = "Pick a game and play in your browser."
+
+[gamesPlay]
+other = "Play game"
+
+[gamesEmpty]
+other = "No games yet."
+
+[gamesMarioSummary]
+other = "Run across the 2D meadow, then step through the portal into a 3D woodland. Cross the bridge and climb the ruins to open the summit gate. Switch perspectives again to open the observatory dome, then light the route across a foggy landing."
+
+[gamesMarioFormat]
+other = "2D / 3D · 4 chapters"
+
+[gamesMarioImageAlt]
+other = "A jump over the meadow trail in Mario · Beyond Dimensions"
+
+[gameDimensionsBackToGames]
+other = "Back to games"
+
+[gameDimensionsObservatory]
+other = "Starlight Observatory"
+
+[gameDimensionsStationResume]
+other = "Back to the observatory"
+
+[gameDimensionsStationResumeText]
+other = "Continue from your observatory checkpoint."
+
+[gameDimensionsStationAlign]
+other = "Approach the brass console and press E to set the bridge."
+
+[gameDimensionsStationPortal]
+other = "Check the projection at the console. Press E to change the route, or step into the portal."
+
+[gameDimensionsStationCross]
+other = "Hop under the beam, then hold Jump to reach the high platform and its lever."
+
+[gameDimensionsStationLookUp]
+other = "The dome is opening. Look up."
+
+[gameDimensionsStationFinished]
+other = "The star chart is awake."
+
+[gameDimensionsRotateBridge]
+other = "Rotate bridge · E"
+
+[gameDimensionsPullLever]
+other = "Pull lever · E"
+
+[gameDimensionsStationLost]
+other = "Try again from the observatory checkpoint. Your coins and bridge alignment are saved."
+
+[gameDimensionsStationWon]
+other = "You opened the observatory dome and collected {count} / {total} coins."
+
+[gameDimensionsStationProjectionKeys]
+other = "A / D Move · Space Jump (hold for height) · E Interact · Esc Pause"
+
+[gameDimensionsFerry]
+other = "Mistwater Landing"
+
+[gameDimensionsFerryStart]
+other = "Approach the switch by the shore and press E to light the lantern."
+
+[gameDimensionsFerryLightPath]
+other = "Follow the lit boardwalk to the halfway landing."
+
+[gameDimensionsFerryDim]
+other = "At the halfway landing, press E to put out the lantern and reveal the stepping stones."
+
+[gameDimensionsFerryDarkPath]
+other = "Cross the stepping stones and hang the lantern at the lighthouse."
+
+[gameDimensionsFerryFinished]
+other = "The channel is lit."
+
+[gameDimensionsFerrySwitchOn]
+other = "Light lantern · E"
+
+[gameDimensionsFerrySwitchOff]
+other = "Put out lantern · E"
+
+[gameDimensionsFerryHang]
+other = "Hang lantern · E"
+
+[gameDimensionsFerrySaved]
+other = "Halfway landing saved."
+
+[gameDimensionsFerryResume]
+other = "Back to the landing"
+
+[gameDimensionsFerryResumeText]
+other = "Continue from your landing checkpoint."
+
+[gameDimensionsFerryLost]
+other = "Your coins and lantern state are saved. Try again from the last safe landing."
+
+[gameDimensionsFerryWon]
+other = "You lit the channel and collected {count} of {total} coins."
+
+[gameDimensionsFerryKeys]
+other = "A / D Move · Space Jump · E Interact · Esc Pause"
+
+[gameDimensionsStationNextTitle]
+other = "The star chart is awake"
+
+[gameDimensionsStationNextText]
+other = "A lightless landing is marked on the chart. Carry the lantern to the coast."
+
+[gameDimensionsFerryContinue]
+other = "Go to the landing →"
+
+[gameDimensionsFerryWinTitle]
+other = "The lighthouse is lit"
+
+[gameDimensionsStationCache]
+other = "Reach the raised coin platform. Press E at either portal to return to the console."
+
+[gameDimensionsStationReturn]
+other = "Return to console · E"
+
+[gameDimensionsStationSummitMap]
+other = "Lever route"
+
+[gameDimensionsStationCacheMap]
+other = "Coin route"
+
+[gameDimensionsStationMapCandidate]
+other = "First setting: {route}"

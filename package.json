@@ -1,0 +1,23 @@
+{
+  "name": "caelum-beyond-dimensions",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Caelum · Beyond Dimensions — an offline four-chapter browser adventure by Caelum (云岫).",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "npm run test:unit && npm run test:browser",
+    "test:unit": "node --test tests/*.test.cjs",
+    "test:browser": "node --test tests/*.browser.cjs",
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify-dist.mjs",
+    "check": "npm run test && npm run build && npm run verify"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1"
+  }
+}
