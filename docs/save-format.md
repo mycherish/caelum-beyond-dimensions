@@ -5,7 +5,9 @@
 `localStorage["beyond-dimensions-v1"]`
 
 The key is intentionally not renamed by the Caelum split. localStorage is
-origin-scoped, so the official URL must stay on `mycherish.github.io`.
+origin-scoped, so the official URL must stay on `mycherish.github.io`. The
+current path is `/caelum-beyond-dimensions/`; the earlier `/games/mario/` path
+has the same origin and therefore the same saves.
 
 ```js
 {

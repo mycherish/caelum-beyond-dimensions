@@ -6,7 +6,7 @@ const { chromium, webkit, devices } = require(
   process.env.PLAYWRIGHT_MODULE || "playwright",
 );
 
-const address = "http://127.0.0.1:8765/games/mario/?lang=zh-CN";
+const address = "http://127.0.0.1:8765/caelum-beyond-dimensions/?lang=zh-CN";
 const source = readFileSync(
   join(__dirname, "../legacy/index.html"),
   "utf8",
@@ -19,7 +19,7 @@ const capture = (page, name) =>
     animations: "disabled",
   });
 
-async function openGame(page) {
+async function openGame(page, pageAddress = address) {
   const errors = [],
     external = [];
   page.on("pageerror", (error) => errors.push(error.message));
@@ -31,7 +31,7 @@ async function openGame(page) {
       errors.push(event.text());
   });
   await page.route("**/*", (route) => {
-    if (route.request().url() === address)
+    if (route.request().url() === pageAddress)
       return route.fulfill({
         contentType: "text/html; charset=utf-8",
         body: source,
@@ -51,7 +51,7 @@ async function openGame(page) {
       for (let i = 0; i < frames; i++) callback((timestamp += 1000 / 60));
     };
   });
-  await page.goto(address);
+  await page.goto(pageAddress);
   await page.evaluate(() => window.advanceGame());
   return { errors, external };
 }
@@ -806,3 +806,45 @@ test("the observatory console switches to the coin route and the return portals 
     await browser.close();
   }
 });
+
+test(
+  "the standalone site advertises its new URL and links back to the games directory",
+  { timeout: 60000 },
+  async () => {
+    const browser = await chromium.launch();
+    try {
+      for (const [lang, expectedBackLink] of [
+        ["zh-CN", "https://mycherish.github.io/games/"],
+        ["en", "https://mycherish.github.io/en/games/"],
+      ]) {
+        const page = await browser.newPage({ locale: lang });
+        const diagnostics = await openGame(
+          page,
+          address.replace("lang=zh-CN", "lang=" + lang),
+        );
+        assert.equal(
+          new URL(page.url()).pathname,
+          "/caelum-beyond-dimensions/",
+        );
+        assert.equal(
+          await page.locator('link[rel="canonical"]').getAttribute("href"),
+          "https://mycherish.github.io/caelum-beyond-dimensions/",
+        );
+        assert.equal(
+          await page
+            .locator('meta[property="og:url"]')
+            .getAttribute("content"),
+          "https://mycherish.github.io/caelum-beyond-dimensions/",
+        );
+        assert.equal(
+          await page.locator("#backToGames").getAttribute("href"),
+          expectedBackLink,
+        );
+        assert.deepEqual(diagnostics, { errors: [], external: [] });
+        await page.close();
+      }
+    } finally {
+      await browser.close();
+    }
+  },
+);

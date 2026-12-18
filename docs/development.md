@@ -17,7 +17,7 @@ npx playwright install chromium webkit
 
 ```bash
 npm run test:unit      # migrated Node.js structure tests (7)
-npm run test:browser   # migrated Playwright tests (7, Chromium + WebKit)
+npm run test:browser   # migrated Playwright tests (8, Chromium + WebKit)
 npm test               # both suites
 npm run build          # Phase 2.1: verified byte-identical baseline -> dist/index.html
 npm run verify         # hash/size, offline resources, and a file:// Chromium smoke run
@@ -44,5 +44,7 @@ honours `PLAYWRIGHT_MODULE` when a different installation is required.
 4. build and verify `dist/index.html`;
 5. upload the artifact.
 
-There is intentionally no deployment in CI. Phase 4 adds a separate release
-workflow triggered by a published GitHub Release.
+There is intentionally no deployment in `ci.yml`. `.github/workflows/pages.yml`
+deploys `dist/` to GitHub Pages on pushes to `main` and on manual
+`workflow_dispatch`. Pages must be enabled with Source = GitHub Actions; see
+`docs/release.md`.
