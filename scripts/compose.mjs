@@ -148,10 +148,38 @@ export async function composeGame() {
     "$(id).textContent = word(keys[i], fields);",
     'const label = word(keys[i], fields);\n    $(id).textContent = chapter==="meadow" && id==="action" ? label.replace(" →","") : label;',
   );
-  replaceOnce(
-    "<title>Mario · Beyond Dimensions</title>",
-    "<title>Caelum · Beyond Dimensions</title>",
-  );
+  const title = "Caelum · Beyond Dimensions";
+  const cover =
+    "https://mycherish.github.io/images/games/caelum-beyond-dimensions.jpg";
+  const description = "跟随星露精灵穿过草甸上的石门，从二维山丘走进三维森林。";
+  const coverAlt = "草甸上的星露精灵和长满青苔的石门";
+  const oldTitle = "Mario · Beyond Dimensions";
+  const oldCover = "https://mycherish.github.io/images/games/mario-preview.png";
+  const oldDescription = "一场从二维草甸到三维森林的离线冒险。";
+  const oldCoverAlt =
+    "Mario · Beyond Dimensions 游戏画面：草甸、金币、砖块与蘑菇敌人";
+  replaceOnce(`<title>${oldTitle}</title>`, `<title>${title}</title>`);
+  for (const [attribute, key, before, after] of [
+    [
+      "name",
+      "description",
+      "穿过草甸的石门，走进第一人称森林。收集金币，找到山顶的传送门。",
+      description,
+    ],
+    ["property", "og:title", oldTitle, title],
+    ["property", "og:description", oldDescription, description],
+    ["property", "og:image", oldCover, cover],
+    ["property", "og:image:width", "1120", "1200"],
+    ["property", "og:image:height", "490", "630"],
+    ["property", "og:image:alt", oldCoverAlt, coverAlt],
+    ["name", "twitter:title", oldTitle, title],
+    ["name", "twitter:description", oldDescription, description],
+    ["name", "twitter:image", oldCover, cover],
+    ["name", "twitter:image:alt", oldCoverAlt, coverAlt],
+  ]) {
+    const prefix = `<meta ${attribute}="${key}" content="`;
+    replaceOnce(`${prefix}${before}">`, `${prefix}${after}">`);
+  }
   replaceOnce(
     "c.taken=true;score++;",
     "c.taken=true;score++;Game.Meadow.reward(reduceMotion.matches);",
