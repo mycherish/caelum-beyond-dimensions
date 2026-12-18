@@ -1,0 +1,693 @@
+.meadow-cover,
+.meadow-leap,
+.meadow-chapter,
+.meadow-brand,
+.meadow-back {
+  display: none;
+}
+body[data-chapter="meadow"] {
+  --ink: #101938;
+  --muted: #47577d;
+  --page: #f4f5ff;
+  --accent: #5046e9;
+  --line: rgba(75, 84, 139, 0.23);
+  --glass: rgba(255, 255, 255, 0.6);
+  --edge: rgba(255, 255, 255, 0.93);
+  --depth:
+    0 6px 16px #38357715, 0 2px 5px #4841840c, inset 0 1px 1px var(--edge);
+  --control: clamp(42px, 3.6vw, 56px);
+  --space: clamp(14px, 2vw, 32px);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+  background: linear-gradient(123deg, var(--page), #e9ebff);
+  color: var(--ink);
+  & [hidden] {
+    display: none !important;
+  }
+  & .eyebrow,
+  & header p,
+  & .original-brand,
+  & .footer-note,
+  & .coin-icon svg,
+  & .panel .kicker,
+  & .panel .hint,
+  & .back-link span:first-child,
+  & #worldLabel {
+    display: none;
+  }
+  & .back-link [data-copy] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  & .meadow-brand,
+  & .meadow-back {
+    display: block;
+  }
+  & header {
+    margin: 0;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px;
+  }
+  & h1 {
+    font:
+      760 clamp(23px, 2.36vw, 38px)/1.05 -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    letter-spacing: -0.045em;
+    display: flex;
+    align-items: center;
+  }
+  & h1 em {
+    color: var(--muted);
+    font:
+      540 0.68em/1.25 -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    letter-spacing: -0.018em;
+    border-left: 2px solid var(--line);
+    margin-left: 1em;
+    padding-left: 1em;
+  }
+  & #restart {
+    width: var(--control);
+  }
+  & .stats {
+    gap: clamp(8px, 1.25vw, 22px);
+    width: auto;
+  }
+  & .counter {
+    background: none;
+    border: 0;
+    border-radius: 0;
+    gap: 6px;
+    border-right: 1px solid var(--line);
+    padding: 5px var(--space) 5px 0;
+    margin-right: 4px;
+  }
+  & .counter strong,
+  & .counter small {
+    font-size: clamp(16px, 1.55vw, 25px);
+    font-weight: 620;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  & .coin-icon {
+    width: clamp(25px, 2.3vw, 36px);
+    height: auto;
+    aspect-ratio: 1;
+    background: var(--art) 10% 9% / 280% auto no-repeat;
+    box-shadow: none;
+    border: 0;
+    margin-right: 4px;
+  }
+  & :is(.icon-button, .restart, .back-link, .touch button) {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: var(--control);
+    height: var(--control);
+    padding: 0;
+    margin: 0;
+    border-radius: 999px;
+    border: 1px solid var(--edge);
+    box-shadow: var(--depth);
+    color: var(--ink);
+    background: var(--glass);
+    backdrop-filter: blur(20px) saturate(145%);
+    transition:
+      background 0.18s ease,
+      transform 0.18s ease;
+  }
+  & :is(.icon-button, .restart, .back-link) svg {
+    width: 48%;
+    height: 48%;
+  }
+  & .back-link {
+    background: #dedfff99;
+    box-shadow: none;
+    border: 0;
+  }
+  & :is(.back-link, button):focus-visible {
+    outline: 3px solid #6a65f6;
+    outline-offset: 3px;
+  }
+  & .stage {
+    position: relative;
+    background: #c7ddff;
+    border: 0;
+    border-radius: clamp(20px, 2.5vw, 40px);
+    box-shadow:
+      0 14px 34px #37387620,
+      0 2px 6px #4647860d;
+  }
+  & .viewport {
+    background: #b5cdf7;
+  }
+  & .stage-top {
+    position: absolute;
+    z-index: 1;
+    top: 18px;
+    right: 20px;
+    background: #ffffffbf;
+    backdrop-filter: blur(16px);
+    border: 1px solid #fff9;
+    border-radius: 80px;
+    font-size: 13px;
+    letter-spacing: 0;
+    color: #24335d;
+    font-weight: 620;
+    padding: 0 16px;
+    height: 36px;
+    pointer-events: none;
+  }
+  & .progress {
+    background: #1b265a22;
+    width: clamp(68px, 8vw, 126px);
+    height: 5px;
+  }
+  & .progress i {
+    background: #5f58ef;
+  }
+  & .bottom {
+    font-size: clamp(13px, 1.25vw, 19px);
+    font-weight: 540;
+    padding: 0 1%;
+    color: var(--ink);
+    justify-content: space-between;
+  }
+  & .meadow-chapter {
+    display: flex;
+    align-items: center;
+    gap: 0.65em;
+    font-size: clamp(19px, 1.9vw, 30px);
+    font-weight: 680;
+  }
+  & .meadow-chapter b {
+    color: var(--accent);
+    font-weight: 780;
+  }
+  & .keys {
+    gap: 5px;
+  }
+  & .keys span {
+    margin: 0 clamp(12px, 1.6vw, 28px) 0 6px;
+  }
+  & .keys span:last-child {
+    margin-right: 0;
+  }
+  & kbd {
+    font:
+      570 0.94em/1.2 -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    min-width: 2.1em;
+    border: 1px solid var(--line);
+    padding: 0.35em 0.58em;
+    border-radius: 0.48em;
+    box-shadow: 0 1px 1px var(--line);
+    background: var(--glass);
+  }
+  & .overlay {
+    background: #13173844;
+    backdrop-filter: blur(6px);
+  }
+  & .panel {
+    width: min(398px, 90%);
+    text-align: center;
+    background: var(--glass);
+    border: 1px solid var(--edge);
+    border-radius: 28px;
+    padding: 32px;
+    backdrop-filter: blur(36px) saturate(150%);
+    box-shadow: 0 12px 42px #22255b20;
+  }
+  & .panel h2 {
+    font:
+      730 34px/1.15 -apple-system,
+      BlinkMacSystemFont,
+      "PingFang SC",
+      sans-serif;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+  & .panel p {
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.55;
+    margin: 12px 0 24px;
+  }
+  & .primary,
+  & .touch .jump {
+    display: inline-flex;
+    gap: 0.75em;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    width: auto;
+    border-radius: 999px;
+    background: linear-gradient(175deg, #6868ff, #4338ed);
+    color: white;
+    font-weight: 640;
+    padding: 0.7em 1.9em;
+    font-size: 18px;
+    border: 0;
+    box-shadow:
+      inset 0 2px 3px #ffffff60,
+      0 6px 20px #5142e942;
+    transition:
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  & #action::before {
+    content: "";
+    width: 0.75em;
+    height: 0.86em;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+    border-radius: 2px;
+  }
+  & .touch button {
+    width: 60px;
+    height: 54px;
+    font-weight: 600;
+  }
+  & .touch .jump {
+    width: auto;
+    padding: 0 26px;
+    white-space: nowrap;
+  }
+  & .touch .jump span {
+    font-size: 16px !important;
+  }
+  & .touch button.pressed,
+  & button:active:not(:disabled),
+  & .back-link:active {
+    transform: scale(0.94);
+  }
+  &:not([data-mode="playing"]) .touch,
+  &[data-mode="ready"] .stage-top {
+    display: none;
+  }
+  &[data-mode="paused"] #pauseToggle svg {
+    display: none;
+  }
+  &[data-mode="paused"] #pauseToggle::before {
+    content: "";
+    width: 28%;
+    height: 34%;
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  &[data-mode="ready"] {
+    & .overlay {
+      background: none;
+      backdrop-filter: none;
+      overflow: hidden;
+      justify-items: start;
+      container-type: inline-size;
+    }
+    & .meadow-cover {
+      display: block;
+      position: absolute;
+      inset: 0;
+      background: var(--art) center/100% 100% no-repeat;
+    }
+    & .meadow-leap {
+      display: block;
+      position: absolute;
+      width: 41%;
+      height: 93%;
+      top: -2%;
+      left: 45.3%;
+      background: var(--art) center/contain no-repeat;
+      pointer-events: none;
+    }
+    & .panel {
+      position: relative;
+      text-align: left;
+      width: 45%;
+      padding: 0;
+      margin-left: 5.5%;
+      border: 0;
+      box-shadow: none;
+      backdrop-filter: none;
+      background: none;
+    }
+    & .panel h2 {
+      font-size: 5.85cqw;
+      color: #0b1740;
+    }
+    & .panel p {
+      font-size: 1.87cqw;
+      font-weight: 520;
+      letter-spacing: 0.005em;
+      color: #42527a;
+      margin: 1.35cqw 0 2.8cqw;
+    }
+    & .primary {
+      font-size: 2.04cqw;
+      padding: 0.69em 1.95em;
+      line-height: 1.35;
+    }
+  }
+  &[data-theme="dark"] {
+    --ink: #f1f3ff;
+    --muted: #c8cef5;
+    --glass: #232745cc;
+    --line: #ced3ff38;
+    --edge: #ffffff29;
+    --accent: #acacff;
+    --page: #101228;
+    background: linear-gradient(135deg, #101228, #1d2041);
+    & .back-link {
+      background: #343865ba;
+    }
+    & .viewport {
+      background: #1d2456;
+    }
+    & .stage-top {
+      background: var(--glass);
+      border-color: var(--edge);
+      color: var(--ink);
+    }
+    & .progress {
+      background: #fff3;
+    }
+    & .progress i {
+      background: var(--accent);
+    }
+    & .meadow-cover {
+      background-color: #555996;
+      background-blend-mode: multiply;
+    }
+    & .meadow-leap {
+      filter: drop-shadow(0 0 24px #ecbeff55);
+    }
+    & .panel h2 {
+      color: var(--ink);
+    }
+    & .panel p {
+      color: var(--muted);
+    }
+  }
+}
+:lang(en) body[data-chapter="meadow"][data-mode="ready"] .panel h2 {
+  font-size: 4.38cqw;
+}
+@media (hover: hover) {
+  body[data-chapter="meadow"] :is(.back-link, button:not(:disabled)):hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body[data-chapter="meadow"] {
+    & .meadow-leap {
+      animation: drift 4.2s ease-in-out infinite;
+    }
+    & .panel {
+      animation: appear 0.36s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+    }
+    &[data-mode="playing"] #game {
+      animation: reveal 0.3s ease-out;
+    }
+  }
+}
+@keyframes drift {
+  0%,
+  100% {
+    transform: translateY(1.6%);
+  }
+  50% {
+    transform: translateY(-1.6%);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.62;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media not ((orientation: landscape) and (max-height:600px) and (pointer:coarse)) {
+  body[data-chapter="meadow"]:not(.immersive) {
+    & main {
+      max-width: none;
+      width: min(97vw, 1560px, calc((100dvh - 180px) * 2.2857));
+      min-width: min(95vw, 710px);
+      padding: 0;
+      min-height: 100svh;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-content: center;
+      align-items: center;
+      gap: clamp(16px, 3.8vh, 42px) 1.5vw;
+    }
+    & .stage,
+    & .bottom,
+    & .touch {
+      grid-column: 1/-1;
+    }
+    & .back-link {
+      margin-left: 1vw;
+    }
+    & header {
+      padding-right: 1vw;
+    }
+    & .touch {
+      margin-top: 0;
+    }
+  }
+}
+@media (max-width: 860px) {
+  body[data-chapter="meadow"] h1 em {
+    display: none;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  body[data-chapter="meadow"]:not(.immersive) {
+    & main {
+      width: 94vw;
+      min-width: 0;
+      row-gap: 22px;
+    }
+    & header {
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      padding-right: 0;
+    }
+    & .back-link {
+      margin: 0;
+    }
+    & .counter {
+      margin-right: 0;
+      padding-right: 9px;
+      gap: 3px;
+    }
+    & .stats {
+      gap: 6px;
+    }
+    & .stage-top {
+      height: 24px;
+      top: 7px;
+      right: 7px;
+      padding: 0 9px;
+      font-size: 10px;
+    }
+    & .progress {
+      height: 3px;
+      width: 42px;
+    }
+    & .panel {
+      padding: 14px;
+      border-radius: 20px;
+    }
+    & .panel h2 {
+      font-size: 23px;
+    }
+    & .panel p {
+      margin: 5px 0 10px;
+      font-size: 13px;
+    }
+    & .primary {
+      font-size: 15px;
+      padding: 7px 20px;
+    }
+    &:not([data-mode="ready"]) .viewport {
+      min-height: 0;
+    }
+    &[data-mode="ready"] {
+      & .viewport {
+        aspect-ratio: 0.76;
+        max-height: 72dvh;
+      }
+      & .overlay {
+        align-items: start;
+        justify-items: center;
+      }
+      & .meadow-cover {
+        background-position: 96% 100%;
+        background-size: auto 60%;
+      }
+      &[data-theme="light"] .meadow-cover {
+        background-color: #dfedff;
+      }
+      & .meadow-cover::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(#e3edff 0%, #d4eaff 40%, transparent 59%);
+      }
+      &[data-theme="dark"] .meadow-cover::before {
+        background: linear-gradient(#1f244e 0%, #292e61 40%, transparent 59%);
+      }
+      & .meadow-leap {
+        left: 0;
+        top: 43%;
+        width: 63%;
+        height: 51%;
+      }
+      & .panel {
+        width: 94%;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        top: 5%;
+      }
+      & .panel h2 {
+        font-size: clamp(28px, 9vw, 44px);
+      }
+      & .panel p {
+        font-size: clamp(13px, 3.5vw, 17px);
+        margin: 9px auto 16px;
+        max-width: 90%;
+      }
+      & .primary {
+        font-size: 17px;
+        min-height: 44px;
+      }
+    }
+    &:not([data-mode="ready"]) .viewport {
+      aspect-ratio: 1.55;
+    }
+    & #game {
+      object-fit: cover;
+      object-position: var(--focus, 0%) center;
+    }
+  }
+}
+@media (max-width: 470px) and (orientation: portrait) {
+  body[data-chapter="meadow"]:not(.immersive) {
+    --control: clamp(36px, 10.8vw, 44px);
+    & header > div:first-child {
+      display: none;
+    }
+    & .stats {
+      width: 100%;
+    }
+    & .counter {
+      margin-right: auto;
+    }
+    & .icon-button,
+    & #restart {
+      width: var(--control);
+      height: var(--control);
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  body[data-chapter="meadow"] {
+    --control: 40px;
+    & .stage {
+      position: absolute;
+      border-radius: 0;
+    }
+    & .panel {
+      padding: 20px;
+    }
+    & .counter {
+      padding: 5px 11px;
+      border: 0;
+      border-radius: 40px;
+      background: var(--glass);
+    }
+    & .touch button {
+      height: 48px;
+    }
+    & .meadow-touch {
+      bottom: calc(6px + env(safe-area-inset-bottom));
+    }
+    & .back-link {
+      background: var(--glass);
+    }
+    & .viewport > canvas {
+      object-fit: fill;
+    }
+  }
+}
+body.immersive[data-chapter="meadow"] {
+  & .stage {
+    position: absolute;
+    border-radius: 0;
+  }
+  & .counter {
+    padding: 5px 11px;
+    border: 0;
+    border-radius: 40px;
+    background: var(--glass);
+  }
+  & .back-link {
+    background: var(--glass);
+  }
+}
+@media (max-width: 355px) and (orientation: portrait) {
+  body[data-chapter="meadow"]:not(.immersive) {
+    & .counter {
+      padding-right: 4px;
+    }
+    & .coin-icon {
+      width: 20px;
+      margin-right: 1px;
+    }
+    & .stats {
+      gap: 4px;
+    }
+    & .counter small,
+    & .counter strong {
+      font-size: 14px;
+    }
+    & .panel p {
+      line-height: 1.35;
+    }
+  }
+}
+@media (orientation: landscape) and (max-height: 600px) and (pointer: coarse) {
+  body[data-chapter="meadow"][data-mode="ready"] .meadow-leap {
+    height: 83%;
+    top: 6%;
+  }
+}
+@media (max-height: 500px) and (orientation: landscape) and (pointer: fine) {
+  body[data-chapter="meadow"]:not(.immersive) main {
+    min-width: min(92vw, 580px);
+    row-gap: 12px;
+  }
+}

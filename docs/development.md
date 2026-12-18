@@ -16,19 +16,22 @@ npx playwright install chromium webkit
 ## Commands
 
 ```bash
-npm run test:unit      # migrated Node.js structure tests (7)
-npm run test:browser   # migrated Playwright tests (8, Chromium + WebKit)
+npm run test:unit      # Node.js structure and game logic tests (11)
+npm run test:browser   # Playwright tests (18, Chromium + WebKit)
 npm test               # both suites
-npm run build          # Phase 2.1: verified byte-identical baseline -> dist/index.html
-npm run verify         # hash/size, offline resources, and a file:// Chromium smoke run
+npm run build          # verified baseline + bundled runtime -> dist/index.html
+npm run verify         # hash, size, offline resources, WebP decoding and file:// startup
 npm run check          # test + build + verify
 ```
 
 ## Test layout
 
 - `tests/mario-dimensions.test.cjs` — static checks and Woodland engine logic.
+- `tests/meadow-hero.test.cjs` — ground, air and landing pose selection.
+- `tests/platform.test.cjs` — jump timing and buffered releases.
 - `tests/mario-dimensions.browser.cjs` — four-chapter E2E, mobile input,
-  themes, save reloads and legacy-save resume.
+  themes, save failures and recovery, legacy saves, bilingual controls,
+  projection effects and invalid sprite sheets.
 - `tests/fixtures/i18n/` — frozen site dictionaries from the migration commit.
 
 Browser tests need a Playwright module. It is installed by `npm ci`; the test

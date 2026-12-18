@@ -2,7 +2,7 @@
 
 ## Phase 1 baseline
 
-The game is still the original single HTML file:
+The baseline is a single HTML file:
 
 - `legacy/index.html` — imported single-file baseline, 157,021 bytes after the
   standalone-site URL and back-link edits (157,045 bytes as imported).
@@ -11,9 +11,28 @@ The game is still the original single HTML file:
 - Inline CSS, inline bilingual JSON, two inline classic scripts.
 - No external runtime assets; `file://` play is supported.
 
-The current source is deliberately not modularised yet. Phase 1 added the
-repository, tests and CI; Phase 2.1 adds a verified production baseline at
-`dist/index.html` and a GitHub Pages deployment for the standalone project site.
+## Runtime integration
+
+`scripts/compose.mjs` verifies the baseline hash and each replacement point.
+It bundles `src/runtime.js` with esbuild, merges the UI messages from
+`src/copy/controls.json`, and inlines the markup and pause styles from `src/ui/`.
+The classic script in `src/bridge.js` connects the campaign state to these modules.
+
+- `systems/checkpoint.js` reads v1 saves and reports storage failures. A save
+  confirmation requires a successful write. The next save retries the full state.
+- `systems/platform.js` applies short hops even when a buffered jump was released
+  before takeoff. Only Meadow supplies a dust and ripple callback.
+- `ui/controls.js` localizes theme and fullscreen controls and returns pointer
+  focus to the game while preserving keyboard navigation.
+
+## Meadow character
+
+`src/chapters/meadow/hero.js` embeds three WebP sheets. The offline verifier
+decodes each one and checks its dimensions, including the run cycle.
+The chapter guard follows the common shadow pass. Until a frame is available,
+or outside Meadow, the original player draws as before. Both the browser tests
+and the offline build use this composition. The verifier rebuilds it in memory
+and compares the resulting bytes with `dist/index.html`.
 
 ## Known boundaries in the baseline
 

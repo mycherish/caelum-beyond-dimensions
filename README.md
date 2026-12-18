@@ -14,20 +14,16 @@
 
 ## 当前阶段
 
-**Phase 2.1 — 原样构建基线，独立 GitHub Pages 部署。**
-
-原始游戏仍然是唯一可运行源码，已在 Phase 1 从个人网站仓库逐字节迁入
-[`legacy/index.html`](legacy/index.html)。为把游戏独立为 GitHub Pages 项目站，本阶段只对这份
-源码做了 URL 与返回链接的最小修改（canonical、og:url、返回游戏列表），玩法和存档键未变。
-构建会校验源文件哈希、大小和 HTML 完整性，验证脚本还会用 Chromium 以 `file://` 启动一次，
-确认离线可运行。**不做模块化重构，不改游戏行为**。
+**草甸主角试作版。** 第一关的星露精灵使用八帧跑步循环，另有待机、起跳、下落和落地动作，保留原有碰撞盒和存档格式。其他章节仍用原来的绘制逻辑。
+运行 `npm run build` 后打开 [dist/index.html](dist/index.html) 试玩。
+[legacy/index.html](legacy/index.html) 保留原始角色，用于回归对照。
 
 | 项目 | 状态 |
 | --- | --- |
 | 基线 HTML | `legacy/index.html`，157,021 B，SHA-256 `3b8d972e…f12a10` |
-| 自动化测试 | 15 项：7 项单元测试 + 8 项 Playwright 浏览器测试 |
+| 自动化测试 | 共 29 项，包括 11 项单元测试和 18 项 Playwright 浏览器测试 |
 | CI | GitHub Actions：`ci.yml` 测试 + 构建 + 验证；`pages.yml` 部署 GitHub Pages |
-| 生产构建 | `dist/index.html`，Phase 2.1 为逐字节基线 + 构建/验证 |
+| 生产构建 | `dist/index.html`，构建时内嵌角色模块和 WebP 图集 |
 | 发布 | GitHub Pages 项目站；push `main` 或手动 `workflow_dispatch` 自动部署 |
 
 原始文件来源与备份信息见 [`legacy/MANIFEST.md`](legacy/MANIFEST.md)。
@@ -60,11 +56,11 @@ npm run verify
 
 | 命令 | 作用 |
 | --- | --- |
-| `npm run test:unit` | 7 项结构 / 引擎逻辑测试 |
-| `npm run test:browser` | 8 项 Playwright 测试（Chromium + WebKit） |
-| `npm test` | 全部 15 项 |
+| `npm run test:unit` | 11 项结构 / 引擎逻辑测试 |
+| `npm run test:browser` | 18 项 Playwright 测试（Chromium + WebKit） |
+| `npm test` | 全部 29 项 |
 | `npm run build` | 生成 `dist/index.html`，校验哈希、大小与 HTML 完整性 |
-| `npm run verify` | 对比 legacy 哈希/大小、检查离线资源，并做 `file://` 启动冒烟 |
+| `npm run verify` | 核对 HTML 哈希与大小，检查离线资源、图集解码和尺寸，验证 `file://` 启动 |
 | `npm run check` | 测试 + 构建 + 验证 |
 
 浏览器测试默认使用本地 `playwright`；也支持 `PLAYWRIGHT_MODULE` 指向其他安装。
@@ -74,10 +70,18 @@ npm run verify
 ```text
 .
 ├─ legacy/                 # 原始单文件基线 + 来源清单
+├─ src/
+│  ├─ runtime.js           # 模块入口
+│  ├─ bridge.js            # 对接原有游戏状态和渲染
+│  ├─ chapters/meadow/     # 草甸场景、主角、动效和图集
+│  ├─ systems/             # 存档与横版移动
+│  ├─ ui/                  # 游戏界面、暂停布局、主题与全屏
+│  └─ copy/                # 中英文界面与存档提示
 ├─ tests/                  # 迁移后的 Node.js Test 与 Playwright 用例
 │  └─ fixtures/i18n/       # 迁移时冻结的站点双语词典
 ├─ scripts/
-│  ├─ build.mjs            # 基线构建：复制 + 哈希/大小/完整性校验
+│  ├─ build.mjs            # 构建、校验与写入单文件
+│  ├─ compose.mjs          # 校验基线并组装游戏模块
 │  └─ verify-build.mjs     # 独立运行、离线资源、哈希与冒烟验证
 ├─ docs/
 │  ├─ architecture.md
@@ -91,13 +95,12 @@ npm run verify
 └─ LICENSE
 ```
 
-Phase 2.2 起在 `src/` 下按 `core / engines / chapters / systems / ui / styles / copy`
+后续在 `src/` 下按 `core / engines / chapters / systems / ui / styles / copy`
 渐进拆分。目标结构见 [`docs/architecture.md`](docs/architecture.md)。
 
 ## 构建与发布
 
-- 当前是 Phase 2.1 原样构建基线：`npm run build` 校验后把 `legacy/index.html` 复制为
-  `dist/index.html`；esbuild 目前只做内联脚本的解析校验，尚未模块化打包。
+- 构建先按 `legacy/SHA256SUMS` 校验基线，再使用 esbuild 打包游戏模块和图集，组合成离线 HTML。
 - 生产产物为单文件 `dist/index.html`，内联 HTML/CSS/JS，
   不依赖外部 CDN、脚本、样式或运行时资源，支持 `file://` 离线运行。
 - `dist/` 不提交。`.github/workflows/pages.yml` 在 push `main` 或手动 `workflow_dispatch`
@@ -111,6 +114,7 @@ Phase 2.2 起在 `src/` 下按 `core / engines / chapters / systems / ui / style
 存档键保持 `beyond-dimensions-v1`，主题键保持 `meadow-run-theme`。
 站点从 `/games/mario/` 迁到 `/caelum-beyond-dimensions/`，但仍属于同源
 `https://mycherish.github.io`；`localStorage` 按源隔离，既有存档可继续读取。
+写入失败时，游戏会提示刷新可能丢失进度，并在下次触发存档时重试。
 字段含义、旧档回填规则与迁移约束见 [`docs/save-format.md`](docs/save-format.md)。
 
 ## 来源与备份
@@ -125,7 +129,7 @@ Phase 2.2 起在 `src/` 下按 `core / engines / chapters / systems / ui / style
 | 当前基线 SHA-256 | `3b8d972e9ba85db1fc11aeaa610725a2502653223526c83569f46217f1f12a10` |
 
 备份 tag 与站点仓库历史保留了导入时的原始文件。当前 `legacy/index.html` 已做 URL 与返回链接的
-最小修改，不再是逐字节原件；模块化验收前它仍是唯一可运行源码。
+最小修改，不再是逐字节原件；构建时保留该文件不变。
 
 ## 许可证
 

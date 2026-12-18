@@ -1,0 +1,224 @@
+<main>
+  <a
+    class="back-link"
+    id="backToGames"
+    href="https://mycherish.github.io/games/"
+    ><span aria-hidden="true">←</span
+    ><svg
+      aria-hidden="true"
+      class="meadow-back"
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.6"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M15 5l-7 7 7 7" />
+    </svg>
+    <span data-copy="backToGames">返回游戏列表</span></a
+  >
+  <div class="eyebrow">
+    <span class="eyebrow-dot" aria-hidden="true"></span> ORIGINAL ADVENTURE /
+    001
+  </div>
+  <header>
+    <div>
+      <h1>
+        <span class="meadow-brand">Caelum</span
+        ><span class="original-brand">Mario</span>
+        <em><span class="original-brand">· </span>Beyond Dimensions</em>
+      </h1>
+      <p data-copy="tagline">穿过草甸，走进森林。</p>
+    </div>
+    <div class="stats">
+      <div class="counter" data-copy-label="coinsLabel">
+        <span class="coin-icon" aria-hidden="true"
+          ><svg viewBox="0 0 12 16" fill="none">
+            <ellipse
+              cx="6"
+              cy="8"
+              rx="4.4"
+              ry="6.4"
+              stroke="currentColor"
+              stroke-width="1.3"
+            />
+            <path
+              d="M6 3.2v9.6"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+            /></svg></span
+        ><strong id="score">00</strong><small id="total">/ 00</small>
+      </div>
+      <button
+        class="icon-button"
+        id="themeToggle"
+        type="button"
+        data-copy-label="darkTheme"
+        aria-pressed="false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M20.2 15.1A8.5 8.5 0 0 1 8.9 3.8 8.6 8.6 0 1 0 20.2 15.1Z" />
+        </svg></button
+      ><button
+        class="icon-button"
+        id="fullscreenToggle"
+        type="button"
+        data-copy-label="enterFullscreen"
+        aria-pressed="false"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5" />
+        </svg></button
+      ><button
+        class="icon-button"
+        id="pauseToggle"
+        type="button"
+        data-copy-label="pause"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <path d="M9 6v12m6-12v12" />
+        </svg>
+      </button>
+      <button
+        class="restart"
+        id="restart"
+        type="button"
+        data-copy-label="retryButton"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" />
+        </svg>
+      </button>
+    </div>
+  </header>
+  <section class="stage" data-copy-label="gameLabel">
+    <div class="stage-top">
+      <strong id="worldLabel" data-copy="meadow">Meadow · 草甸世界</strong
+      ><span class="progress-wrap" id="meadowProgress"
+        ><span id="progressText">旅程 0%</span
+        ><span class="progress" aria-hidden="true"
+          ><i id="progressBar"></i></span></span
+      ><span id="forestObjective" role="status" hidden></span>
+    </div>
+    <div class="viewport">
+      <canvas
+        id="game"
+        width="1120"
+        height="490"
+        data-copy-label="meadowCanvas"
+      ></canvas
+      ><canvas id="woodland" data-copy-label="forestCanvas" hidden></canvas>
+      <figure id="stationPreview" class="station-preview" hidden>
+        <figcaption id="stationMapTitle"></figcaption>
+        <canvas
+          id="stationMap"
+          width="400"
+          height="96"
+          aria-hidden="true"
+        ></canvas>
+      </figure>
+      <button
+        id="stationAction"
+        class="primary station-action"
+        hidden
+        type="button"
+      ></button>
+      <div id="dimensionVeil" aria-hidden="true"></div>
+      <div class="sight" id="woodlandSight" aria-hidden="true" hidden></div>
+      <div class="overlay" id="overlay">
+        <div class="meadow-cover" aria-hidden="true"></div>
+        <div class="meadow-leap" aria-hidden="true"></div>
+        <div class="panel">
+          <div class="kicker" id="kicker">Meadow · 草甸世界</div>
+          <h2 id="overlayTitle">草甸之外</h2>
+          <p id="overlayText">跨过山丘，收集金币，走进那扇古老石门。</p>
+          <button class="primary" id="action">开始冒险 →</button
+          ><span class="hint" id="overlayHint" data-copy="introHint"
+            >按 Enter 开始 · 空格跳跃</span
+          >
+          <div class="woodland-menu" id="woodlandMenu" hidden>
+            <button
+              type="button"
+              class="checkpoint-retry"
+              id="checkpointRetry"
+              data-copy="retryCheckpoint"
+            ></button>
+            <span class="hint" data-copy="forestKeys"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="touch meadow-touch" data-copy-label="meadowControls">
+    <div>
+      <button data-key="left" data-copy-label="moveLeft">←</button
+      ><button data-key="right" data-copy-label="moveRight">→</button>
+    </div>
+    <button class="jump" data-key="jump" data-copy-label="jump">
+      ↑ <span style="font-size: 12px" data-copy="jump">跳跃</span>
+    </button>
+  </div>
+  <div class="touch forest-touch" role="group" data-copy-label="forestControls">
+    <button
+      type="button"
+      class="joystick"
+      id="joystick"
+      data-copy-label="joystick"
+    >
+      <span id="stickThumb"></span>
+    </button>
+    <div>
+      <button type="button" data-key="sprint" data-copy="sprint">奔跑</button
+      ><button type="button" class="jump" data-key="jump" data-copy="jump">
+        跳跃
+      </button>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="meadow-chapter">
+      <b>01</b><span data-copy="meadowShort"></span>
+    </div>
+    <div class="keys" id="meadowKeys">
+      <kbd>←</kbd><kbd>→</kbd><span data-copy="move">移动</span><kbd>Space</kbd
+      ><span data-copy="jump">跳跃</span><kbd>R</kbd
+      ><span data-copy="restart">重玩</span>
+    </div>
+    <div class="keys" id="woodlandKeys" data-copy="forestKeys" hidden></div>
+    <div class="footer-note" data-copy="footer">一步一步，风景自来。</div>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
