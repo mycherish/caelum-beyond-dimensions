@@ -7,10 +7,7 @@ const { chromium, webkit, devices } = require(
 );
 
 const address = "http://127.0.0.1:8765/caelum-beyond-dimensions/?lang=zh-CN";
-const source = readFileSync(
-  join(__dirname, "../legacy/index.html"),
-  "utf8",
-);
+const source = readFileSync(join(__dirname, "../legacy/index.html"), "utf8");
 const screenshots = process.env.MARIO_SCREENSHOTS;
 const capture = (page, name) =>
   screenshots &&
@@ -124,18 +121,37 @@ async function driveTo(page, key, axis, target) {
   }
 }
 
+// Log the start too, so a timeout leaves the interrupted stage in the CI log.
+function startStage(engine, label) {
+  const prefix = `[journey:${engine.name()}] ${label}`;
+  console.log(`${prefix} started`);
+  const start = performance.now();
+  return () =>
+    console.log(`${prefix} took ${Math.round(performance.now() - start)} ms`);
+}
+
+async function reloadSave(page, engine, checkpoint) {
+  const finish = startStage(engine, `reload ${checkpoint}`);
+  await page.reload();
+  finish();
+}
+
 for (const engine of [chromium, webkit]) {
   test(
     engine.name() + " four-chapter journey through the mistwater landing",
-    { timeout: 180000 },
+    { timeout: 360_000 },
     async () => {
+      // Preserve desktop layout but reduce the software rendering load in CI.
+      const deviceScaleFactor = process.env.CI === "true" ? 0.5 : 1;
       const browser = await engine.launch();
       try {
         const page = await browser.newPage({
           viewport: { width: 1440, height: 900 },
+          deviceScaleFactor,
           locale: "zh-CN",
           colorScheme: "light",
         });
+        const finishMeadow = startStage(engine, "meadow");
         const diagnostics = await openGame(page);
         assert.match(await page.title(), /Beyond Dimensions/);
         assert.equal(
@@ -155,6 +171,8 @@ for (const engine of [chromium, webkit]) {
         if (engine === chromium) await capture(page, "dimension-crossing");
         await advance(page, 31);
         assert.equal((await forest(page)).chapter, "woodland");
+        finishMeadow();
+        const finishWoodland = startStage(engine, "woodland");
         assert.equal(await page.locator("#game").isHidden(), true);
         assert.equal(await page.locator("#overlay").isHidden(), true);
         await advance(page, 65);
@@ -162,6 +180,31 @@ for (const engine of [chromium, webkit]) {
         assert.equal(state.mode, "playing");
         assert.equal(state.score, firstScore);
         assert.equal(await page.locator("#woodland").isVisible(), true);
+        const buffer = await page.evaluate(() => {
+          const canvas = document.getElementById("woodland");
+          const gl = canvas.getContext("webgl");
+          const info = gl.getExtension("WEBGL_debug_renderer_info");
+          return {
+            cssWidth: canvas.clientWidth,
+            cssHeight: canvas.clientHeight,
+            width: gl.drawingBufferWidth,
+            height: gl.drawingBufferHeight,
+            renderer: info
+              ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL)
+              : gl.getParameter(gl.RENDERER),
+          };
+        });
+        console.log(
+          `[journey:${engine.name()}] WebGL ${JSON.stringify(buffer)}`,
+        );
+        assert.equal(
+          buffer.width,
+          Math.round(buffer.cssWidth * deviceScaleFactor),
+        );
+        assert.equal(
+          buffer.height,
+          Math.round(buffer.cssHeight * deviceScaleFactor),
+        );
         if (engine === chromium) await capture(page, "woodland-light");
 
         await hold(page, "KeyW", 300);
@@ -176,7 +219,7 @@ for (const engine of [chromium, webkit]) {
         assert.equal((await forest(page)).score, state.score);
         await page.locator("#action").click();
         assert.equal((await forest(page)).z, 1);
-        await page.reload();
+        await reloadSave(page, engine, "woodland entrance");
         await advance(page, 2);
         assert.equal((await forest(page)).mode, "checkpoint");
         assert.equal(
@@ -197,6 +240,7 @@ for (const engine of [chromium, webkit]) {
         assert.equal((await forest(page)).y, 0);
 
         // The mouse may use Pointer Lock or the drag fallback, depending on the browser.
+        const finishPointer = startStage(engine, "pointer lock / drag");
         const canvas = await page.locator("#woodland").boundingBox();
         await page.mouse.move(
           canvas.x + canvas.width / 2,
@@ -216,6 +260,9 @@ for (const engine of [chromium, webkit]) {
         const pointerLocked = await page.evaluate(
           () => document.pointerLockElement === $("woodland"),
         );
+        console.log(
+          `[journey:${engine.name()}] pointerLocked=${pointerLocked}`,
+        );
         if (pointerLocked) {
           // The page replaces requestAnimationFrame for deterministic frames, so
           // use interval polling and only wait for the unlock itself. The Escape
@@ -230,6 +277,7 @@ for (const engine of [chromium, webkit]) {
         }
         if ((await forest(page)).mode === "paused")
           await page.keyboard.press("Escape");
+        finishPointer();
         await page.keyboard.press("Escape");
         const retry = page.locator("#checkpointRetry");
         assert.equal(await retry.textContent(), "从森林入口重试");
@@ -334,7 +382,7 @@ for (const engine of [chromium, webkit]) {
         await page.locator("#action").click();
         assert.equal((await forest(page)).z, 42.2);
         assert.equal((await forest(page)).score, state.score);
-        await page.reload();
+        await reloadSave(page, engine, "woodland far bank");
         await advance(page, 2);
         assert.equal((await forest(page)).mode, "checkpoint");
         assert.equal((await forest(page)).score, state.score);
@@ -356,6 +404,8 @@ for (const engine of [chromium, webkit]) {
         await advance(page, 60);
         state = await forest(page);
         assert.equal(state.chapter, "observatory");
+        finishWoodland();
+        const finishObservatory = startStage(engine, "observatory");
         assert.equal(state.mode, "playing");
         assert.ok(state.score > firstScore && state.score < 47);
         assert.match(await goalLine.textContent(), /转动桥面/);
@@ -376,7 +426,7 @@ for (const engine of [chromium, webkit]) {
         await hold(page, "KeyD", 53);
         await advance(page, 100);
         assert.equal((await meadow(page)).mode, "lost");
-        await page.reload();
+        await reloadSave(page, engine, "observatory projection");
         await advance(page, 2);
         assert.equal(
           await page.locator("body").getAttribute("data-view"),
@@ -429,12 +479,14 @@ for (const engine of [chromium, webkit]) {
         assert.equal((await forest(page)).mode, "stationReady");
         assert.equal(await goalLine.textContent(), "星图已点亮。");
         assert.equal(await page.locator("#woodland").isVisible(), true);
-        await page.reload();
+        await reloadSave(page, engine, "observatory stars");
         await advance(page, 2);
         assert.equal((await forest(page)).mode, "stationReady");
         await page.locator("#action").click();
         await advance(page, 65);
         assert.equal((await meadow(page)).chapter, "ferry");
+        finishObservatory();
+        const finishFerry = startStage(engine, "ferry");
         assert.equal(await page.locator("#game").isVisible(), true);
         assert.match(await goalLine.textContent(), /点亮提灯/);
 
@@ -462,7 +514,7 @@ for (const engine of [chromium, webkit]) {
         await jumpRight(526);
         assert.match(await goalLine.textContent(), /中途平台按 E/);
         const ferryScore = await page.locator("#score").textContent();
-        await page.reload();
+        await reloadSave(page, engine, "ferry platform");
         await advance(page, 2);
         assert.equal((await meadow(page)).mode, "checkpoint");
         assert.equal((await meadow(page)).x, 704);
@@ -492,12 +544,13 @@ for (const engine of [chromium, webkit]) {
           "won",
           "Enter outside the replay button cannot reset progress",
         );
-        await page.reload();
+        await reloadSave(page, engine, "ferry completion");
         await advance(page, 2);
         assert.equal((await meadow(page)).mode, "won");
         assert.equal(await goalLine.textContent(), "航道已点亮。");
         if (engine === chromium) await capture(page, "ferry-lighthouse");
         assert.deepEqual(diagnostics, { errors: [], external: [] });
+        finishFerry();
       } finally {
         await browser.close();
       }
@@ -831,9 +884,7 @@ test(
           "https://mycherish.github.io/caelum-beyond-dimensions/",
         );
         assert.equal(
-          await page
-            .locator('meta[property="og:url"]')
-            .getAttribute("content"),
+          await page.locator('meta[property="og:url"]').getAttribute("content"),
           "https://mycherish.github.io/caelum-beyond-dimensions/",
         );
         assert.equal(
